@@ -1,7 +1,7 @@
 // App shell, navigation, event wiring and startup
 function renderApp(){
  const u=me(),keys=Object.keys(RES);
- $("#root").innerHTML=`<header class="top"><h1>Post-Mission Planner</h1><div><span>${esc(u.name)}</span><button class="btn ghost sm" id="acct">Account</button> <button class="btn ghost sm" id="out">Log out</button></div></header>
+ $("#root").innerHTML=`<header class="top"><h1>Post-Mission Planner</h1><div><span>${esc(u.name)}</span><button class="btn ghost sm" id="acct">Account</button> <button class="btn ghost sm" id="out">Log out</button><button class="burger" aria-label="Menu" aria-expanded="false"><span class="bars"></span></button></div></header>
  <nav aria-label="Sections"><button data-v="dash" ${view==="dash"?'aria-current="page"':""}>Journey</button>${keys.map(k=>`<button data-v="${k}" ${view===k?'aria-current="page"':""}>${RES[k].label}</button>`).join("")}<button class="tzbtn" data-tz>Time zones</button></nav>
  <main>${view==="dash"?dash():list(view)}</main>`;
 }
